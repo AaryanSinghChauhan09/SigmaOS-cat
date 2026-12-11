@@ -1,6 +1,6 @@
 use pretty_assertions::assert_eq;
 use sigmaos_cat::{cat_reader, CatOpts};
-use std::io::{BufReader, Cursor, Write};
+use std::io::{BufReader, Cursor};
 
 fn run(data: &str, opts: &CatOpts) -> String {
     let mut out = Vec::new();
