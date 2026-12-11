@@ -1,0 +1,17 @@
+[component]
+name = "SigmaOS-cat"
+tier = 2
+stability = "stable"
+language = "rust"
+license = "GPL-3.0-or-later"
+description = "cat(1)-compatible file concatenation"
+upstream = []
+
+[contract]
+provides = ["cat"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "6 integration tests; output verified vs GNU cat"
+next_milestone = "Maintained"
