@@ -1,6 +1,6 @@
 ---
 name: sigmaos-cat-maintenance
-description: Maintain SigmaOS-cat (system): cat(1)-compatible file concatenation
+description: "Maintain SigmaOS-cat (system): cat(1)-compatible file concatenation"
 ---
 
 # SigmaOS-cat Maintenance & Parity Skill
