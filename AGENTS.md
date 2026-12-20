@@ -24,6 +24,22 @@ cargo fmt --check
 ## Component notes
 
 - cat(1)-compatible file concatenation
+- Faithful port of GNU coreutils cat.c: getopt_long "benstuvAET"
+  (permuting, unique-prefix long options), the cat() format state
+  machine (persistent line-number buffer across files, squeeze-blank
+  retest semantics, pending-CR flush, M-/^ nonprinting notation),
+  simple_cat buffered copy, copy_cat via copy_file_range with the GNU
+  fallback errno set (ENOSYS/ENOTSUP/EINVAL/EBADF/EXDEV/ETXTBSY/EPERM),
+  io_blksize blocksize selection, same-dev+ino self-copy guard, and
+  verbatim argv[0] diagnostics with GNU-exact help/version
+  (UTF-8-locale-aware author name, translation-note splice).
+- Differential contract: stdout/stderr/exit byte-identical to GNU
+  cat 9.4 across option matrix, binary bytes, CR/LF edge cases,
+  cross-file numbering, stdin "-" operands, and /dev/full write
+  errors.
+- `unsafe` is confined to FFI blocks in `src/lib.rs` (open/fstat/
+  close/lseek/ioctl/fcntl, read/write, copy_file_range); `src/main.rs`
+  stays `#![forbid(unsafe_code)]`.
 
 ## Repository Skill
 
