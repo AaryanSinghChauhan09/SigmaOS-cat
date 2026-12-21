@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  cat
+- Provides:  `cat`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
